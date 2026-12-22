@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilot AI - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">CareerPilot<span>AI.</span></div>
+
+        <p class="menu-title">WORKSPACE</p>
+        <a class="nav active" href="/">▦ Dashboard</a>
+        <a class="nav" href="#analyzer">▤ Resume Analyzer</a>
+        <a class="nav" href="#tools">✧ AI Career Tools</a>
+        <a class="nav" href="#interview">◎ Interview Prep</a>
+        <a class="nav" href="#roadmap">⌁ Skill Roadmap</a>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">CP</div>
+                <div>
+                    <strong>Career Student</strong>
+                    <small>Free Account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">YOUR PERSONAL CAREER SPACE</p>
+                <h2>Dashboard</h2>
+            </div>
+            <div class="top-right">
+                <span class="online">● System Online</span>
+                <div class="avatar">CP</div>
+            </div>
+        </header>
+
+        <section class="hero-banner">
+            <div>
+                <span class="hero-tag">✦ YOUR AI CAREER PARTNER</span>
+                <h1>Your Career.<br><span>Your Next Big Move.</span></h1>
+                <p>Analyze your skills, improve your resume and prepare for your dream job.</p>
+                <a href="#analyzer" class="primary-btn">Start Career Analysis →</a>
+            </div>
+            <div class="hero-art">✧</div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>Your Career Overview</h2>
+                <p>Everything you need to move forward.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>✧</span>
+                <p>Resume Analysis</p>
+                <h2>AI Powered</h2>
+                <small>Analyze your resume</small>
+            </div>
+
+            <div class="stat-card">
+                <span>◎</span>
+                <p>Job Matching</p>
+                <h2>Smart Match</h2>
+                <small>Find suitable roles</small>
+            </div>
+
+            <div class="stat-card">
+                <span>⌁</span>
+                <p>Skill Development</p>
+                <h2>Personal Plan</h2>
+                <small>Discover missing skills</small>
+            </div>
+
+            <div class="stat-card">
+                <span>◇</span>
+                <p>Interview Practice</p>
+                <h2>AI Coach</h2>
+                <small>Prepare with confidence</small>
+            </div>
+        </section>
+
+        <section class="section-heading" id="tools">
+            <div>
+                <h2>Explore Career Tools</h2>
+                <p>Smart tools to help you get job-ready.</p>
+            </div>
+        </section>
+
+        <section class="tools-grid">
+            <a href="#analyzer" class="tool-card">
+                <div class="tool-icon purple">▤</div>
+                <h3>Resume Analyzer</h3>
+                <p>Upload your resume and get detailed feedback.</p>
+                <b>Explore Tool →</b>
+            </a>
+
+            <a href="#analyzer" class="tool-card">
+                <div class="tool-icon blue">◎</div>
+                <h3>Job Match Finder</h3>
+                <p>Compare your profile with a job description.</p>
+                <b>Explore Tool →</b>
+            </a>
+
+            <a href="#roadmap" class="tool-card">
+                <div class="tool-icon green">⌁</div>
+                <h3>Skill Gap Finder</h3>
+                <p>Find the skills you need to improve.</p>
+                <b>Explore Tool →</b>
+            </a>
+
+            <a href="#interview" class="tool-card">
+                <div class="tool-icon orange">✧</div>
+                <h3>Interview Coach</h3>
+                <p>Practice questions for your target job.</p>
+                <b>Explore Tool →</b>
+            </a>
+        </section>
+
+        <section class="section-heading" id="analyzer">
+            <div>
+                <h2>Start Your Resume Analysis</h2>
+                <p>Upload your resume and enter your dream job details.</p>
+            </div>
+        </section>
+
+        <section class="upload-panel">
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+                <label>Upload Resume (PDF / DOCX)</label>
+                <input type="file" name="resume" accept=".pdf,.docx" required>
+
+                <label>Target Job Title</label>
+                <input type="text" name="job_title" placeholder="e.g. Python Developer" required>
+
+                <label>Job Description</label>
+                <textarea name="job_description" rows="6"
+                    placeholder="Paste the job description here..." required></textarea>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Analyze My Resume →
+                </button>
+            </form>
+        </section>
+
+        <section class="section-heading" id="interview">
+            <div>
+                <h2>Interview Preparation</h2>
+                <p>Get ready for your next opportunity.</p>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="info-card">
+                <div class="tool-icon purple">✧</div>
+                <h3>AI Interview Coach</h3>
+                <p>Generate role-based questions and practice your answers.</p>
+                <span>Coming in next update</span>
+            </div>
+
+            <div class="info-card" id="roadmap">
+                <div class="tool-icon green">⌁</div>
+                <h3>Career Roadmap</h3>
+                <p>Build a learning plan based on your career goals.</p>
+                <span>Coming in next update</span>
+            </div>
+        </section>
+
+        <footer>© 2026 CareerPilot AI · Build your future with confidence.</footer>
+
+    </main>
+</div>
+
+</body>
+</html>
+

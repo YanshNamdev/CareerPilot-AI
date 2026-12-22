@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerPilot - Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="report-card" style="max-width:450px;margin:60px auto;padding:30px;">
+        <h1>Create Account</h1>
+        <p>Join CareerPilot AI</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input name="name" placeholder="Full Name" required style="width:100%;padding:12px;margin:10px 0;">
+            <input name="email" type="email" placeholder="Email Address" required style="width:100%;padding:12px;margin:10px 0;">
+            <input name="password" type="password" placeholder="Password (minimum 8 characters)" required minlength="8" style="width:100%;padding:12px;margin:10px 0;">
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already registered? <a href="{{ url_for('auth.login') }}">Login</a></p>
+    </div>
+</body>
+</html>

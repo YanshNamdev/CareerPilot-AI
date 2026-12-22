@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilot AI - Analysis Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .report { max-width: 1100px; margin: 35px auto; padding: 25px; color: #f5f5f5; }
+        .report-header { margin-bottom: 28px; }
+        .report-header p { color: #a5a5b5; }
+        .report-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .report-card { background: #171927; border: 1px solid #303348; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+        .report-card h2 { margin-top: 0; font-size: 20px; }
+        .score { font-size: 48px; font-weight: 700; margin: 12px 0; }
+        .score-label { color: #a5a5b5; }
+        .skill { display: inline-block; padding: 8px 12px; border-radius: 20px; margin: 5px; font-size: 13px; }
+        .matched { background: #123d31; color: #75e4b5; }
+        .missing { background: #49252b; color: #ff9ba5; }
+        .check-row { padding: 13px 0; border-bottom: 1px solid #303348; }
+        .check-row:last-child { border-bottom: 0; }
+        .check-row strong { display: block; margin-bottom: 5px; }
+        .check-row span, .recommendations li { color: #b9bbca; }
+        .report-card ul { padding-left: 20px; }
+        .report-card li { margin: 12px 0; }
+        .back-link { display: inline-block; margin-top: 20px; padding: 12px 18px; border-radius: 9px; background: #7165f5; color: white; text-decoration: none; }
+        @media(max-width:700px) { .report-grid { grid-template-columns: 1fr; } .report { padding: 15px; } }
+    </style>
+</head>
+<body>
+    <main class="report">
+        <div class="report-header">
+            <h1>Resume Analysis Report</h1>
+            <p>Target role: {{ job_title }}</p>
+        </div>
+
+        <div class="report-grid">
+            <section class="report-card">
+                <h2>Job Match Score</h2>
+                <div class="score">{{ score }}%</div>
+                <p class="score-label">Text similarity between your resume and job description.</p>
+            </section>
+
+            <section class="report-card">
+                <h2>Estimated ATS Readiness</h2>
+                <div class="score">{{ ats_score }}/100</div>
+                <p class="score-label">An indicative checklist score, not a score from a real employer ATS.</p>
+            </section>
+        </div>
+
+        <div class="report-grid">
+            <section class="report-card">
+                <h2>Matched Skills</h2>
+                {% if matched %}
+                    {% for skill in matched %}
+                        <span class="skill matched">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p>No matching skills detected.</p>
+                {% endif %}
+            </section>
+
+            <section class="report-card">
+                <h2>Missing Skills</h2>
+                {% if missing %}
+                    {% for skill in missing %}
+                        <span class="skill missing">{{ skill }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p>No missing skills detected from the listed keywords.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <section class="report-card">
+            <h2>ATS Checklist</h2>
+            {% for item in ats_checks %}
+                <div class="check-row">
+                    <strong>{{ item.name }} — {{ item.status }}</strong>
+                    <span>{{ item.detail }}</span>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="report-card">
+            <h2>Recommended Improvements</h2>
+            <ul class="recommendations">
+                {% for item in recommendations %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="report-card">
+            <h2>Interview Practice Questions</h2>
+            <ol>
+                {% for question in questions %}
+                    <li>{{ question }}</li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <a class="back-link" href="/">← Back to Dashboard</a>
+    </main>
+
+<section class="report-card" style="margin-top:25px;">
+    <h2>🎯 Interactive Interview Coach</h2>
+    <p class="score-label">
+        Practise your interview answers and get instant basic feedback.
+    </p>
+
+    {% for question in questions %}
+    <div style="margin:22px 0; padding:18px; background:#202438; border-radius:12px;">
+        <h3>{{ loop.index }}. {{ question }}</h3>
+
+        <textarea
+            class="interview-answer"
+            rows="4"
+            placeholder="Type your answer here..."
+            style="width:100%; box-sizing:border-box; padding:12px; border-radius:8px; margin:12px 0; background:#111522; color:white; border:1px solid #444;"
+        ></textarea>
+
+        <button
+            type="button"
+            onclick="checkAnswer(this)"
+            style="padding:10px 18px; border:0; border-radius:8px; background:#7165f5; color:white; cursor:pointer;"
+        >
+            Check My Answer
+        </button>
+
+        <p class="answer-feedback" style="margin-top:12px;"></p>
+    </div>
+    {% endfor %}
+</section>
+
+<script>
+function checkAnswer(button) {
+    const container = button.parentElement;
+    const answer = container.querySelector("textarea").value.trim();
+    const feedback = container.querySelector(".answer-feedback");
+    const words = answer.split(/\s+/).filter(Boolean).length;
+
+    if (!answer) {
+        feedback.textContent = "Please write your answer first.";
+        return;
+    }
+
+    if (words < 20) {
+        feedback.textContent =
+            "Try to explain your answer in more detail. Add an example.";
+    } else if (words < 50) {
+        feedback.textContent =
+            "Good start! Add more details and one practical example.";
+    } else {
+        feedback.textContent =
+            "Good answer length! Check your grammar, clarity and relevance.";
+    }
+}
+</script>
+
+</body>
+</html>
